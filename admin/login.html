@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دخول لوحة التحكم | بناء ولياقة — Admin Login</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="login-shell">
+  <div class="login-card">
+
+    <div class="flex-between" style="margin-bottom:28px;">
+      <a href="../index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="url(#lg1)" stroke-width="2"/>
+          <path d="M12 30V18M12 24h6M18 30V18M30 30V18h5.5a3.5 3.5 0 1 1 0 7H30M36 30l-3-5" stroke="url(#lg2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#f2d879"/><stop offset="1" stop-color="#a9842a"/></linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="40" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#ff4d57"/><stop offset="1" stop-color="#d4af37"/></linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">
+          <span data-ar="لوحة التحكم" data-en="Admin Panel">لوحة التحكم</span>
+          <small data-ar="بناء ولياقة" data-en="BINAA FITNESS">بناء ولياقة</small>
+        </span>
+      </a>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" data-lang="ar">AR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <h1 style="font-size:22px; margin:0 0 6px;" data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</h1>
+    <p style="color:var(--c-text-muted); font-size:14px; margin:0 0 26px;" data-ar="مخصص لموظفي وإدارة نادي بناء ولياقة فقط." data-en="For Binaa Fitness staff and management only.">مخصص لموظفي وإدارة نادي بناء ولياقة فقط.</p>
+
+    <form id="loginForm">
+      <label style="font-size:13px; font-weight:700; color:var(--c-text-muted); display:block; margin-bottom:10px;" data-ar="اختر دورك" data-en="Select your role">اختر دورك</label>
+      <div class="role-select">
+        <label>
+          <input type="radio" name="role" value="super-admin" checked>
+          <span data-ar="مدير عام" data-en="Super Admin">مدير عام</span>
+        </label>
+        <label>
+          <input type="radio" name="role" value="branch-manager">
+          <span data-ar="مدير فرع" data-en="Branch Manager">مدير فرع</span>
+        </label>
+        <label>
+          <input type="radio" name="role" value="receptionist">
+          <span data-ar="موظف استقبال" data-en="Receptionist">موظف استقبال</span>
+        </label>
+        <label>
+          <input type="radio" name="role" value="accountant">
+          <span data-ar="محاسب/مالية" data-en="Accountant">محاسب/مالية</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label data-ar="اسم المستخدم" data-en="Username">اسم المستخدم</label>
+        <input type="text" dir="ltr" data-ar-placeholder="اسم المستخدم" data-en-placeholder="Username">
+      </div>
+      <div class="form-group">
+        <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+        <input type="password" dir="ltr" data-ar-placeholder="••••••••" data-en-placeholder="••••••••">
+      </div>
+
+      <button type="submit" class="btn btn-gold btn-block" data-ar="دخول" data-en="Sign In">دخول</button>
+    </form>
+
+    <div class="note-box" style="margin-top:22px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <span data-ar="هذه لوحة تحكم تجريبية لعرض التصميم فقط — بدون مصادقة فعلية حاليًا. سيتم ربطها بنظام دخول آمن حقيقي في المرحلة القادمة." data-en="This is a design-only admin prototype with no real authentication yet. It will be connected to a real secure login system in the next phase.">هذه لوحة تحكم تجريبية لعرض التصميم فقط.</span>
+    </div>
+
+    <a href="../index.html" style="display:block; text-align:center; margin-top:20px; font-size:13px; color:var(--c-text-muted);" data-ar="العودة للموقع الرئيسي" data-en="Back to main site">العودة للموقع الرئيسي</a>
+  </div>
+</div>
+
+<script src="../assets/js/i18n.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  BinaaI18n.bind();
+  BinaaI18n.apply();
+  document.getElementById('loginForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const role = document.querySelector('input[name="role"]:checked').value;
+    window.location.href = `dashboard.html?role=${role}`;
+  });
+});
+</script>
+</body>
+</html>

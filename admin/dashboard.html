@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | بناء ولياقة — Admin Dashboard</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <div class="admin-backdrop" id="adminBackdrop"></div>
+  <aside class="admin-side" id="adminSide">
+    <a href="../index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="url(#lg1)" stroke-width="2"/>
+        <path d="M12 30V18M12 24h6M18 30V18M30 30V18h5.5a3.5 3.5 0 1 1 0 7H30M36 30l-3-5" stroke="url(#lg2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#f2d879"/><stop offset="1" stop-color="#a9842a"/></linearGradient>
+          <linearGradient id="lg2" x1="0" y1="0" x2="40" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#ff4d57"/><stop offset="1" stop-color="#d4af37"/></linearGradient>
+        </defs>
+      </svg>
+      <span class="logo-text">
+        <span data-ar="لوحة التحكم" data-en="Admin Panel">لوحة التحكم</span>
+        <small data-ar="بناء ولياقة" data-en="BINAA FITNESS">بناء ولياقة</small>
+      </span>
+    </a>
+
+    <nav class="admin-nav" style="margin-top:24px;">
+      <a href="#" class="active" data-roles="super-admin,branch-manager,receptionist,accountant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span data-ar="الرئيسية" data-en="Dashboard">الرئيسية</span>
+      </a>
+      <a href="#" data-roles="super-admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span data-ar="الفروع" data-en="Branches">الفروع</span>
+      </a>
+      <a href="#" data-roles="super-admin,branch-manager,receptionist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="18" cy="8" r="2.5"/><path d="M16.5 14.2c2.5.5 4 2.4 4 5.8"/></svg>
+        <span data-ar="الأعضاء" data-en="Members">الأعضاء</span>
+      </a>
+      <a href="#" data-roles="super-admin,branch-manager">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <span data-ar="المدربون" data-en="Trainers">المدربون</span>
+      </a>
+      <a href="#" data-roles="super-admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        <span data-ar="الباقات" data-en="Plans">الباقات</span>
+      </a>
+      <a href="#" data-roles="super-admin,accountant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span data-ar="الفواتير والمدفوعات" data-en="Invoices & Payments">الفواتير والمدفوعات</span>
+      </a>
+      <a href="#" data-roles="super-admin,accountant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-6 4 3 4-7"/></svg>
+        <span data-ar="التقارير المالية" data-en="Financial Reports">التقارير المالية</span>
+      </a>
+      <a href="#" data-roles="super-admin,branch-manager,receptionist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span data-ar="الحضور اليومي" data-en="Daily Attendance">الحضور اليومي</span>
+      </a>
+      <a href="#" data-roles="super-admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M17 8h5M17 12h5"/></svg>
+        <span data-ar="الموظفون والصلاحيات" data-en="Staff & Roles">الموظفون والصلاحيات</span>
+      </a>
+      <a href="#" data-roles="super-admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9c.2.7.8 1.2 1.6 1.2h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        <span data-ar="الإعدادات" data-en="Settings">الإعدادات</span>
+      </a>
+    </nav>
+
+    <a href="login.html" style="display:flex; align-items:center; gap:10px; padding:12px 14px; margin-top:20px; border-top:1px solid var(--c-border); padding-top:20px; color:var(--c-text-faint); font-size:13.5px; font-weight:600;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span data-ar="تسجيل الخروج" data-en="Log Out">تسجيل الخروج</span>
+    </a>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="flex gap-10" style="align-items:center;">
+        <button type="button" class="admin-burger" id="adminBurger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1 style="font-size:24px; margin:0 0 6px;" data-ar="مرحبًا بك 👋" data-en="Welcome back 👋">مرحبًا بك</h1>
+          <p style="color:var(--c-text-muted); font-size:14px; margin:0;" data-ar="هذا ملخص أداء النادي اليوم." data-en="Here's today's club performance summary.">هذا ملخص أداء النادي اليوم.</p>
+        </div>
+      </div>
+      <div class="flex gap-10" style="align-items:center;">
+        <span class="role-chip" id="roleChip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <span id="roleChipLabel">مدير عام</span>
+        </span>
+        <div class="lang-switch" id="langSwitch">
+          <button type="button" data-lang="ar">AR</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- stat cards -->
+    <div class="grid grid-4" style="margin-bottom:30px;">
+      <div class="stat-card" data-roles="super-admin,branch-manager,receptionist">
+        <span data-ar="إجمالي الأعضاء" data-en="Total Members">إجمالي الأعضاء</span>
+        <strong>2,548</strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,branch-manager,receptionist">
+        <span data-ar="حضور اليوم" data-en="Today's Check-ins">حضور اليوم</span>
+        <strong>312</strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,accountant">
+        <span data-ar="إيرادات هذا الشهر" data-en="Revenue This Month">إيرادات هذا الشهر</span>
+        <strong>412,900 <small style="font-size:13px; color:var(--c-text-faint);">SAR</small></strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,accountant">
+        <span data-ar="ضريبة القيمة المضافة المحصّلة" data-en="VAT Collected">ضريبة القيمة المضافة المحصّلة</span>
+        <strong>53,900 <small style="font-size:13px; color:var(--c-text-faint);">SAR</small></strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin">
+        <span data-ar="عدد الفروع" data-en="Active Branches">عدد الفروع</span>
+        <strong>3</strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,branch-manager">
+        <span data-ar="عدد المدربين" data-en="Trainers">عدد المدربين</span>
+        <strong>15</strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,branch-manager,receptionist">
+        <span data-ar="اشتراكات تنتهي قريبًا" data-en="Expiring Soon">اشتراكات تنتهي قريبًا</span>
+        <strong>47</strong>
+      </div>
+      <div class="stat-card" data-roles="super-admin,accountant">
+        <span data-ar="فواتير معلّقة" data-en="Pending Invoices">فواتير معلّقة</span>
+        <strong>9</strong>
+      </div>
+    </div>
+
+    <!-- table -->
+    <div class="table-wrap" data-roles="super-admin,branch-manager,receptionist">
+      <table>
+        <thead>
+          <tr>
+            <th data-ar="العضو" data-en="Member">العضو</th>
+            <th data-ar="الفرع" data-en="Branch">الفرع</th>
+            <th data-ar="الباقة" data-en="Plan">الباقة</th>
+            <th data-ar="تاريخ الانتهاء" data-en="Expires">تاريخ الانتهاء</th>
+            <th data-ar="الحالة" data-en="Status">الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>محمد العمري</td><td data-ar="جازان" data-en="Jazan">جازان</td><td data-ar="سنوي" data-en="Annual">سنوي</td><td dir="ltr">2027-03-11</td><td><span class="badge badge-green" data-ar="نشط" data-en="Active">نشط</span></td></tr>
+          <tr><td>عبدالله حكمي</td><td data-ar="أبو عريش" data-en="Abu Arish">أبو عريش</td><td data-ar="ربع سنوي" data-en="Quarterly">ربع سنوي</td><td dir="ltr">2026-09-02</td><td><span class="badge badge-gold" data-ar="ينتهي قريبًا" data-en="Expiring Soon">ينتهي قريبًا</span></td></tr>
+          <tr><td>سلطان مالكي</td><td data-ar="صبيا" data-en="Sabya">صبيا</td><td data-ar="شهري" data-en="Monthly">شهري</td><td dir="ltr">2026-08-30</td><td><span class="badge" data-ar="ينتهي قريبًا" data-en="Expiring Soon">ينتهي قريبًا</span></td></tr>
+          <tr><td>حسن دوسري</td><td data-ar="جازان" data-en="Jazan">جازان</td><td data-ar="نصف سنوي" data-en="Semi-Annual">نصف سنوي</td><td dir="ltr">2027-01-19</td><td><span class="badge badge-green" data-ar="نشط" data-en="Active">نشط</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap" data-roles="accountant" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th data-ar="رقم الفاتورة" data-en="Invoice No.">رقم الفاتورة</th>
+            <th data-ar="العضو" data-en="Member">العضو</th>
+            <th data-ar="المبلغ" data-en="Amount">المبلغ</th>
+            <th data-ar="ضريبة القيمة المضافة" data-en="VAT">ضريبة القيمة المضافة</th>
+            <th data-ar="الحالة" data-en="Status">الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td dir="ltr">INV-10245</td><td>محمد العمري</td><td dir="ltr">1,199 SAR</td><td dir="ltr">156.4 SAR</td><td><span class="badge badge-green" data-ar="مدفوعة" data-en="Paid">مدفوعة</span></td></tr>
+          <tr><td dir="ltr">INV-10246</td><td>عبدالله حكمي</td><td dir="ltr">399 SAR</td><td dir="ltr">52.1 SAR</td><td><span class="badge badge-green" data-ar="مدفوعة" data-en="Paid">مدفوعة</span></td></tr>
+          <tr><td dir="ltr">INV-10247</td><td>سلطان مالكي</td><td dir="ltr">149 SAR</td><td dir="ltr">19.4 SAR</td><td><span class="badge" data-ar="معلّقة" data-en="Pending">معلّقة</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box" style="margin-top:24px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <span data-ar="هذه بيانات تجريبية لعرض تصميم لوحة التحكم فقط. سيتم ربطها بقاعدة بيانات حقيقية، صلاحيات فعلية، وتكامل مع بوابة الدفع ومنصة فوترة متوافقة مع هيئة الزكاة والضريبة في المرحلة القادمة." data-en="This is sample data for the admin dashboard prototype only. It will be connected to a real database, real permissions, and a ZATCA-compliant invoicing/payment integration in the next phase.">هذه بيانات تجريبية لعرض تصميم لوحة التحكم فقط.</span>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/i18n.js"></script>
+<script>
+const ROLE_LABELS = {
+  'super-admin':    { ar: 'مدير عام',        en: 'Super Admin' },
+  'branch-manager': { ar: 'مدير فرع',        en: 'Branch Manager' },
+  'receptionist':   { ar: 'موظف استقبال',    en: 'Receptionist' },
+  'accountant':     { ar: 'محاسب / مالية',   en: 'Accountant' },
+};
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  BinaaI18n.bind();
+  BinaaI18n.apply();
+
+  const params = new URLSearchParams(window.location.search);
+  const role = ROLE_LABELS[params.get('role')] ? params.get('role') : 'super-admin';
+
+  document.querySelectorAll('[data-roles]').forEach(el=>{
+    const allowed = el.getAttribute('data-roles').split(',');
+    el.style.display = allowed.includes(role) ? '' : 'none';
+  });
+
+  const isAr = document.documentElement.getAttribute('lang') === 'ar';
+  document.getElementById('roleChipLabel').textContent = isAr ? ROLE_LABELS[role].ar : ROLE_LABELS[role].en;
+
+  document.querySelectorAll('.lang-switch#langSwitch button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const isArNow = document.documentElement.getAttribute('lang') === 'ar';
+      document.getElementById('roleChipLabel').textContent = isArNow ? ROLE_LABELS[role].ar : ROLE_LABELS[role].en;
+    });
+  });
+
+  const adminSide = document.getElementById('adminSide');
+  const adminBackdrop = document.getElementById('adminBackdrop');
+  const adminBurger = document.getElementById('adminBurger');
+  const closeAdminSide = ()=>{ adminSide.classList.remove('open'); adminBackdrop.classList.remove('open'); };
+  adminBurger.addEventListener('click', ()=>{ adminSide.classList.add('open'); adminBackdrop.classList.add('open'); });
+  adminBackdrop.addEventListener('click', closeAdminSide);
+  adminSide.querySelectorAll('a').forEach(a=> a.addEventListener('click', closeAdminSide));
+});
+</script>
+</body>
+</html>
